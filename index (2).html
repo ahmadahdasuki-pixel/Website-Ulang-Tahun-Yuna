@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday Yuna Syabnia 💕 | Scrapbook of Love</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Dancing+Script:wght@500;600;700&family=Alex+Brush&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="ultah.css">
+</head>
+<body>
+
+  <!-- ==========================================
+       BACKGROUND EFFECTS: CANVAS, AURORA & PETALS
+  =========================================== -->
+  <canvas id="stars"></canvas>
+  <div class="aurora-glow"></div>
+  <div class="petals-wrap" id="petals"></div>
+
+  <!-- Scroll Progress -->
+  <div class="scroll-progress">
+    <div class="scroll-progress-bar" id="scrollBar"></div>
+  </div>
+
+  <!-- ==========================================
+       FLOATING CONTROLS (MUSIC & THEME)
+  =========================================== -->
+  <div class="floating-controls">
+    <button class="music-btn" id="musicBtn" onclick="audioApp.toggleMusic()" title="Putar / Heningkan Musik Romantis">
+      <div class="equalizer">
+        <span class="eq-bar"></span>
+        <span class="eq-bar"></span>
+        <span class="eq-bar"></span>
+      </div>
+      <span id="musicText">Musik: Off 🎵</span>
+    </button>
+    <div class="theme-pill" onclick="audioApp.playChime(); launchConfetti(50);" title="Klik untuk kilauan kebahagiaan!">
+      ✨
+    </div>
+  </div>
+
+  <!-- Background Audio Element (jika ada file mp3/mp4 lokal) -->
+  <audio id="bgMusic" loop src="Ultah Romantis.mp4" preload="auto"></audio>
+
+  <!-- ==========================================
+       WELCOME GATE / SURPRISE POPUP
+  =========================================== -->
+  <div class="welcome-gate" id="welcomeGate">
+    <div class="gate-card">
+      <span class="gate-badge">✦ Undangan Spesial ✦</span>
+      <div class="gate-icon">🎁</div>
+      <h2 class="gate-title">Ada Kejutan Untuk <span>Yuna Syabnia</span></h2>
+      <p class="gate-desc">
+        Sebuah website penuh cinta, kenangan manis, dan doa tulus telah disiapkan khusus untuk merayakan hari kelahiran bidadari tercantik. Siap untuk membukanya?
+      </p>
+      <button class="btn-gate-open" onclick="openSurpriseGate()">
+        <span>Buka Kejutan Spesial</span>
+        <span>✨</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       MAIN PAGE CONTAINER
+  =========================================== -->
+  <div class="page">
+
+    <!-- ==================== HERO SECTION ==================== -->
+    <header class="hero">
+      <div class="hero-glow-core"></div>
+      
+      <div class="hero-badge">✦ Selamat Ulang Tahun, Bidadariku ✦</div>
+
+      <!-- Avatar with 3D Rings & Parallax -->
+      <div class="hero-avatar-wrap">
+        <div class="hero-avatar" id="heroAvatar" onclick="audioApp.playChime(); launchConfetti(40);">
+          <img src="Yuna Samboja.jpg" alt="Yuna Syabnia">
+          <div class="avatar-ring-outer"></div>
+          <div class="avatar-ring-inner"></div>
+          <span class="avatar-sparkle sp-1">✦</span>
+          <span class="avatar-sparkle sp-2">✧</span>
+          <span class="avatar-sparkle sp-3">✦</span>
+          <span class="avatar-sparkle sp-4">✨</span>
+        </div>
+      </div>
+
+      <div class="hero-name-wrap">
+        <p class="hero-greeting">Happy Birthday, My Beloved</p>
+        <h1 class="hero-name">
+          <span class="gold-text">Yuna</span>
+          <span class="rose-text">Syabnia</span>
+        </h1>
+      </div>
+
+      <p class="hero-subtitle">
+        Semoga di usiamu yang baru ini, setiap langkahmu selalu dipeluk kebahagiaan, cita-cita muliamu terwujud, dan senyum manismu tak pernah pudar.
+      </p>
+
+      <div class="hero-date-badge">
+        <span>✦</span> 17 Agustus 2026 <span>✦</span>
+      </div>
+
+      <div class="hero-action-row">
+        <a href="#letterSection" class="btn-primary">
+          <span>💌 Baca Surat Cinta</span>
+        </a>
+        <a href="#cakeSection" class="btn-secondary">
+          <span>🎂 Tiup Lilinmu</span>
+        </a>
+      </div>
+
+      <div class="scroll-indicator">
+        <span>Scroll kebawah</span>
+        <span>↓</span>
+      </div>
+    </header>
+
+    <!-- ==================== SECTION 1: SURAT CINTA INTERAKTIF ==================== -->
+    <section class="section" id="letterSection">
+      <div class="section-header">
+        <span class="section-tag">Pesan Tulus Dari Lubuk Hati</span>
+        <h2 class="section-title">Sebuah Surat Cinta <em>Untukmu</em></h2>
+        <p class="section-desc">Buka amplop vintage ini untuk membaca pesan yang tertulis khusus untukmu.</p>
+      </div>
+
+      <div class="envelope-interactive-area">
+        <div class="envelope-wrapper">
+          <div class="envelope-box" id="envelopeBox" onclick="toggleEnvelope()">
+            <div class="envelope-flap"></div>
+            <div class="envelope-pocket-left"></div>
+            <div class="envelope-pocket-right"></div>
+            <div class="envelope-pocket-bottom"></div>
+            <div class="envelope-seal">💌</div>
+
+            <!-- Letter Inside -->
+            <div class="letter-paper">
+              <div class="letter-header">Untuk Yuna Syabnia Tersayang,</div>
+              <div class="letter-content">
+                Di hari yang begitu indah dan bermakna ini, aku ingin kamu tahu betapa bersyukurnya aku atas kehadiranmu dalam hidupku.
+                <br><br>
+                Melihatmu berjuang, tersenyum, dan mewujudkan impianmu sebagai <strong>calon dokter yang hebat</strong> adalah salah satu kebanggaan terbesar dalam hidupku. Setiap tawamu adalah melodi paling menenangkan, dan senyummu adalah matahari yang selalu menghangatkan hariku.
+                <br><br>
+                Semoga di usia barumu ini, Allah senantiasa melimpahkan berkah, kesehatan, kemudahan dalam setiap urusanmu, dan kebahagiaan yang tak pernah habis. Aku berjanji akan selalu ada di sampingmu, menggenggam tanganmu di setiap perjalanan. 💕
+              </div>
+              <div class="letter-sign">Dengan seluruh cintaku ♡</div>
+
+              <div class="letter-actions">
+                <button class="btn-primary" style="padding: 6px 16px; font-size: 12px;" onclick="openLetterModal(event)">
+                  🔍 Buka Layar Penuh
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="envelope-hint" onclick="toggleEnvelope()">
+          <span>✦ Klik amplop untuk membuka / menutup surat ✦</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 2: SCRAPBOOK POLAROID GALLERY ==================== -->
+    <section class="section" id="gallerySection">
+      <div class="section-header">
+        <span class="section-tag">Album Kenangan & Foto Yuna</span>
+        <h2 class="section-title">Scrapbook Foto <em>Yuna Cantik</em></h2>
+        <p class="section-desc">Koleksi potret manis bidadariku. Arahkan kursor atau klik foto untuk melihatnya lebih dekat.</p>
+      </div>
+
+      <div class="scrapbook-board">
+        <div class="gallery-grid">
+
+          <!-- Foto 1 -->
+          <div class="polaroid-card" data-caption="Dokter Cantikku Yang Hebat ✨">
+            <span class="polaroid-tape"></span>
+            <div class="polaroid-img-wrap">
+              <img src="Si Dokter.jpg" alt="Dokter Cantik Yuna" loading="lazy">
+            </div>
+            <div class="polaroid-caption">Dokter Cantikku ✨</div>
+            <div class="polaroid-date-stamp">Calon Dokter Masa Depan</div>
+          </div>
+
+          <!-- Foto 2 -->
+          <div class="polaroid-card" data-caption="Si Cantik Dari Kilo 💕">
+            <span class="polaroid-tape"></span>
+            <div class="polaroid-img-wrap">
+              <img src="My beautifull girl.jpg" alt="My Beautiful Girl" loading="lazy">
+            </div>
+            <div class="polaroid-caption">Si Cantik Dari Kilo 💕</div>
+            <div class="polaroid-date-stamp">Momen Terindah</div>
+          </div>
+
+          <!-- Foto 3 -->
+          <div class="polaroid-card" data-caption="Senyum Favorit Yang Bikin Jatuh Cinta 🌸">
+            <span class="polaroid-tape"></span>
+            <div class="polaroid-img-wrap">
+              <img src="Cantik Bangett.jpg" alt="Senyum Yuna" loading="lazy">
+            </div>
+            <div class="polaroid-caption">Senyum Favoritku 🌸</div>
+            <div class="polaroid-date-stamp">Cahaya Hariku</div>
+          </div>
+
+          <!-- Foto 4 -->
+          <div class="polaroid-card" data-caption="Jalan Bareng Kamu Selalu Menyenangkan 👩‍❤️‍👨">
+            <span class="polaroid-tape"></span>
+            <div class="polaroid-img-wrap">
+              <img src="My Bini Gue.jpg" alt="Yuna Jalan" loading="lazy">
+            </div>
+            <div class="polaroid-caption">MBG MBG 👩‍❤️‍👨</div>
+            <div class="polaroid-date-stamp">Kenangan Berdua</div>
+          </div>
+
+          <!-- Foto 5 -->
+          <div class="polaroid-card" data-caption="Pantai Samboja Date 🌟">
+            <span class="polaroid-tape"></span>
+            <div class="polaroid-img-wrap">
+              <img src="Yuna Samboja Pantai.jpg" alt="Yuna Samboja" loading="lazy">
+            </div>
+            <div class="polaroid-caption">Lebih Indah Dari Pantai 🌟</div>
+            <div class="polaroid-date-stamp">Samboja Trip</div>
+          </div>
+
+          <!-- Foto 6 -->
+          <div class="polaroid-card" data-caption="Mine Mine Guehhh Selamanya ♡">
+            <span class="polaroid-tape"></span>
+            <div class="polaroid-img-wrap">
+              <img src="Yuna Cantik.jpg" alt="Mine Mine Gueh" loading="lazy">
+            </div>
+            <div class="polaroid-caption">Mine Mine Guehhh ♡</div>
+            <div class="polaroid-date-stamp">Forever In Love</div>
+          </div>
+
+          <!-- Foto 7 -->
+          <div class="polaroid-card" data-caption="Bidadariku Paling Cantik Di Dunia 💖">
+            <span class="polaroid-tape"></span>
+            <div class="polaroid-img-wrap">
+              <img src="Cantik Dahsyat.jpg" alt="Bidadariku" loading="lazy">
+            </div>
+            <div class="polaroid-caption">Bidadari Tercantik 💖</div>
+            <div class="polaroid-date-stamp">My Whole World</div>
+          </div>
+
+          <!-- Foto 8 -->
+          <div class="polaroid-card" data-caption="Gadis Terbaik Di Mataku 🌷">
+            <span class="polaroid-tape"></span>
+            <div class="polaroid-img-wrap">
+              <img src="kece badai.jpg" alt="Yuna" loading="lazy">
+            </div>
+            <div class="polaroid-caption">Si Cantik Keceeeee 🌷</div>
+            <div class="polaroid-date-stamp">Bintang Hatiku</div>
+          </div>
+
+        </div>
+
+        <p style="text-align: center; margin-top: 24px; font-size: 13px; color: var(--gold-glow); letter-spacing: 1.5px;">
+          ✦ Klik foto untuk melihat tampilan galeri resolusi penuh ✦
+        </p>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 3: THEATER KENANGAN (VIDEO) ==================== -->
+    <section class="section">
+      <div class="section-header">
+        <span class="section-tag">Rekaman Momen & Suara</span>
+        <h2 class="section-title">Bioskop Mini <em>Kenangan Kita</em></h2>
+        <p class="section-desc">Tonton kembali kompilasi detik-detik manis yang kita lewati bersama.</p>
+      </div>
+
+      <div class="theater-wrap">
+        <div class="theater-frame">
+          <span class="theater-tape tl"></span>
+          <span class="theater-tape tr"></span>
+          <span class="theater-tape bl"></span>
+          <span class="theater-tape br"></span>
+
+          <div class="theater-inner">
+            <video
+              id="memoryVideo"
+              controls
+              preload="metadata"
+              poster="MY BINI GUEEEEEEE.jpg">
+              <source src="Video Momen.mp4" type="video/mp4">
+              Browser kamu belum mendukung pemutar video HTML5.
+            </video>
+          </div>
+        </div>
+        <p class="theater-caption">🎬 Klik tombol play di atas untuk memutar video kenangan kita</p>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 4: TOPLES ALASAN CINTA ==================== -->
+    <section class="section">
+      <div class="section-header">
+        <span class="section-tag">Alasan Kenapa Aku Mencintaimu</span>
+        <h2 class="section-title">Toples Pesan Manis <em>Untuk Yuna</em></h2>
+        <p class="section-desc">Setiap hari ada ribuan alasan mengapa aku jatuh cinta padamu. Ambil satu gulungan pesan cintamu hari ini!</p>
+      </div>
+
+      <div class="love-jar-container">
+        <div class="jar-interactive-wrap" onclick="drawLoveReason()">
+          <div class="jar-visual">
+            <div class="jar-lid"></div>
+            <div class="jar-hearts-inside">💖</div>
+          </div>
+        </div>
+
+        <div class="jar-message-display" id="jarDisplay">
+          <div class="jar-card-number" id="jarCardNumber">Pesan Cinta #1</div>
+          <div class="jar-card-text" id="jarCardText">
+            "Senyum manismu adalah penenang terhebat di hari-hariku yang paling melelahkan. 🌸"
+          </div>
+          <button class="btn-draw-card" onclick="drawLoveReason()">
+            <span>Ambil Pesan Cinta Lagi</span>
+            <span>💌</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 5: DOA & HARAPAN ==================== -->
+    <section class="section">
+      <div class="section-header">
+        <span class="section-tag">Untaian Doa Tulus</span>
+        <h2 class="section-title">Semua yang Terbaik <em>Untuk Masa Depanmu</em></h2>
+        <p class="section-desc">Doa yang selalu kusebut di setiap sujud dan harapanku.</p>
+      </div>
+
+      <div class="wishes-grid">
+        <div class="wish-card">
+          <div class="wish-icon-wrap">🌸</div>
+          <h3 class="wish-title">Kebahagiaan Abadi</h3>
+          <p class="wish-text">Semoga hidupmu selalu dinaungi rasa syukur, tawa lepas, dan kebahagiaan yang terus mekar seperti bunga di musim semi.</p>
+        </div>
+
+        <div class="wish-card">
+          <div class="wish-icon-wrap">🩺</div>
+          <h3 class="wish-title">Dokter Yang Mulia</h3>
+          <p class="wish-text">Diberikan kelancaran dalam studi dan karir kedokteranmu, menjadi penyembuh yang amanah, sukses, dan dicintai pasienmu.</p>
+        </div>
+
+        <div class="wish-card">
+          <div class="wish-icon-wrap">💖</div>
+          <h3 class="wish-title">Kesehatan & Berkah</h3>
+          <p class="wish-text">Tubuh yang selalu bugar, hati yang lapang, serta umur panjang yang penuh berkah di setiap hembusan nafasmu.</p>
+        </div>
+
+        <div class="wish-card">
+          <div class="wish-icon-wrap">🌙</div>
+          <h3 class="wish-title">Kedamaian Jiwa</h3>
+          <p class="wish-text">Dikelilingi oleh orang-orang yang tulus menyayangimu, dilindungi dari segala hal buruk, dan selalu merasa dicintai seutuhnya.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 6: PENGUKUR CINTA & HATI AJAIB ==================== -->
+    <section class="heart-section">
+      <div class="big-heart-wrap" onclick="clickBigHeart()">
+        <span class="big-heart" id="bigHeart">💗</span>
+      </div>
+
+      <h2 class="love-msg">"Kamu adalah alasan terbaik untuk bersyukur setiap hari"</h2>
+      <p class="love-sub">
+        Di hari ulang tahunmu ini, izinkan aku mengingatkanmu bahwa di setiap detik yang berlalu, ada hati yang selalu mendoakan dan mencintaimu tanpa batas.
+      </p>
+
+      <!-- Love Meter Gauge -->
+      <div class="love-meter-container">
+        <div class="love-meter-track">
+          <div class="love-meter-fill" id="loveMeterFill"></div>
+        </div>
+      </div>
+
+      <p class="love-counter-badge" id="heartCounter">✦ Klik hatinya untuk mengirim cinta ✦</p>
+    </section>
+
+    <!-- ==================== SECTION 7: KUE ULANG TAHUN & TIUP LILIN ==================== -->
+    <section class="cake-section" id="cakeSection">
+      <div class="cake-stage">
+        <span class="hero-badge" style="margin-bottom: 16px;">✦ Momen Spesial ✦</span>
+        <h2 class="cake-title">Tiup Lilin & Buat Harapan, Sayang!</h2>
+        <p class="cake-desc">Pejamkan matamu sejenak, ucapkan doa yang paling dalam dari hatimu, lalu hembuskan lilinnya.</p>
+
+        <!-- Interactive 3D Cake Graphic -->
+        <div class="cake-graphic">
+          <div class="cake-candle" onclick="blowOutCandle()">
+            <div class="candle-wick"></div>
+            <div class="candle-flame" id="candleFlame"></div>
+            <div class="candle-smoke" id="candleSmoke"></div>
+          </div>
+          <div class="cake-tier-top">
+            <span class="cake-topping topping-1"></span>
+            <span class="cake-topping topping-2"></span>
+            <span class="cake-topping topping-3"></span>
+          </div>
+          <div class="cake-tier-bottom"></div>
+          <div class="cake-plate"></div>
+        </div>
+
+        <button class="btn-blow-candle" id="btnBlowCandle" onclick="blowOutCandle()">
+          <span>🌬️ Tiup Lilinnya Sekarang!</span>
+        </button>
+
+        <!-- Unlocked Surprise Box upon Blowout -->
+        <div class="cake-unlocked-card" id="cakeUnlockedCard">
+          <h3 style="font-family: 'Playfair Display', serif; color: var(--gold-glow); font-size: 20px; margin-bottom: 8px;">
+            🎉 Harapanmu Telah Terkabul! 🎉
+          </h3>
+          <p style="font-size: 14px; line-height: 1.7; color: var(--text-main);">
+            "Semoga semua impian indah yang baru saja kamu bisikkan dalam hati menjadi kenyataan. Selamat bertambah usia, bidadariku tersayang, Yuna Syabnia! 💖"
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 8: WISH GUESTBOOK ==================== -->
+    <section class="section">
+      <div class="section-header">
+        <span class="section-tag">Buku Catatan Harapan</span>
+        <h2 class="section-title">Kirim Harapanmu <em>Ke Bintang</em></h2>
+        <p class="section-desc">Tuliskan harapan atau balasan manismu di sini agar tersimpan selamanya.</p>
+      </div>
+
+      <div class="guestbook-wrap">
+        <textarea
+          id="wishInput"
+          class="wish-input-box"
+          placeholder="Tuliskan harapan indah atau balasan manismu di sini, Sayang... ♡"></textarea>
+        
+        <button class="btn-primary" onclick="submitWish()">
+          <span>Simpan Ke Bintang-Bintang ✨</span>
+        </button>
+
+        <div class="wish-display-list" id="wishList"></div>
+      </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="footer">
+      <p class="footer-text">Made with infinite love, just for Yuna Syabnia <span class="footer-heart">♡</span></p>
+      <p class="footer-sub">17 Agustus 2026 • Selamanya Di Hatiku</p>
+    </footer>
+
+  </div>
+
+  <!-- ==========================================
+       MODAL: FULLSCREEN LETTER
+  =========================================== -->
+  <div class="letter-modal" id="letterModal" onclick="closeLetterModal()">
+    <div class="letter-modal-card" onclick="event.stopPropagation()">
+      <button class="letter-modal-close" onclick="closeLetterModal()" title="Tutup">&times;</button>
+      <div class="letter-header" style="font-size: 26px;">Untuk Yuna Syabnia Tercinta,</div>
+      <div class="letter-content" style="font-size: 15px;">
+        <p>Di hari yang begitu istimewa ini, izinkan aku mengungkapkan betapa berharganya dirimu bagiku.</p>
+        <br>
+        <p>Terima kasih telah hadir dengan segala kelembutan, kecerdasan, dan tawa manismu. Melihat perjuanganmu menuntut ilmu dan melangkah menuju cita-citamu sebagai seorang dokter membuatku semakin yakin bahwa kamu adalah sosok perempuan paling luar biasa yang pernah kutemui.</p>
+        <br>
+        <p>Setiap momen bersamamu—mulai dari canda tawa sederhana, perjalanan menyusuri jalanan, hingga heningnya malam saat kita saling mendukung—adalah harta yang paling kujaga erat.</p>
+        <br>
+        <p>Selamat ulang tahun, sayangku. Semoga Allah membalas segala kebaikan hatimu dengan kebahagiaan yang melimpah ruah, kesehatan yang sempurna, dan jalan yang senantiasa dipermudah. Aku mencintaimu, hari ini, esok, dan selamanya.</p>
+      </div>
+      <div class="letter-sign" style="font-size: 28px; margin-top: 24px;">Dengan segenap cintaku, selalu ♡</div>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       MODAL: ENHANCED LIGHTBOX
+  =========================================== -->
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <div class="lightbox-content-box" onclick="event.stopPropagation()">
+      <button class="lightbox-btn-close" onclick="closeLightbox()" title="Tutup">&times;</button>
+      
+      <button class="lightbox-nav-btn lightbox-nav-prev" onclick="prevLightboxPhoto(event)" title="Foto Sebelumnya">❮</button>
+      <button class="lightbox-nav-btn lightbox-nav-next" onclick="nextLightboxPhoto(event)" title="Foto Berikutnya">❯</button>
+
+      <div class="lightbox-img-wrapper">
+        <img id="lightboxImg" src="" alt="Foto Kenangan">
+      </div>
+
+      <div class="lightbox-details">
+        <div class="lightbox-caption" id="lightboxCaption"></div>
+        <div class="lightbox-counter" id="lightboxCounter">Foto 1 dari 8</div>
+      </div>
+    </div>
+  </div>
+
+  <script src="bday.js"></script>
+</body>
+</html>
